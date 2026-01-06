@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="description" content="统一系统交易数据">
+  <meta name="keywords" content="统一系统交易数据">
+  <meta http-equiv="pragma" content="no-cache" />
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="expires" content="0" />
+  <title>统一系统交易数据</title>
+  <script>
+    document.addEventListener('fullscreenchange', function (e) {
+      if (document.fullscreenElement) {
+        // 全屏状态
+        e.preventDefault(); // 阻止默认的ESC退出全屏操作
+      } else {
+        // 非全屏状态
+        // 如果需要，可以在此处添加其他处理逻辑
+      }
+    });
+    // 设置 rem 函数
+    (function flexible(window, document) {
+      // 获取 html 根元素
+      const docEl = document.documentElement;
+
+      // 设计稿宽度，可以根据需求修改
+      const designHeight = 1800;
+      const designWidth = 3200;
+
+      // dpr 设备像素比
+      const dpr = window.devicePixelRatio || 1;
+
+      // 设置 data-dpr 属性
+      docEl.setAttribute('data-dpr', dpr);
+
+      // 设置 viewport
+      function setViewport() {
+        const meta = document.querySelector('meta[name="viewport"]');
+        const content = `width=device-width,initial-scale=${1 / dpr},maximum-scale=${1 / dpr},minimum-scale=${1 / dpr},user-scalable=no`;
+
+        if (!meta) {
+          const head = document.querySelector('head');
+          const metaEl = document.createElement('meta');
+          metaEl.setAttribute('name', 'viewport');
+          metaEl.setAttribute('content', content);
+          head.appendChild(metaEl);
+        } else {
+          meta.setAttribute('content', content);
+        }
+      }
+
+      // 设置 body 字体大小
+      function setBodyFontSize() {
+        if (document.body) {
+          document.body.style.fontSize = '10px';
+        } else {
+          document.addEventListener('DOMContentLoaded', setBodyFontSize);
+        }
+      }
+
+      // 设置 rem 函数
+      function setRemUnit() {
+        // 将窗口宽度除以设计稿宽度，乘以100得到 rem 值
+        // 宽高比大于32:18时，计算rem
+        if (window.innerWidth / window.innerHeight > 32 / 18) {
+          const rem = (docEl.clientHeight / designHeight) * 100;
+          docEl.style.fontSize = rem + 'px';
+        } else {
+          // 宽高比小于等于32:18时，使用窗口宽度计算rem
+          const rem = (docEl.clientWidth / designWidth) * 100;
+          docEl.style.fontSize = rem + 'px';
+        }
+      }
+
+      setViewport();
+      setBodyFontSize();
+      setRemUnit();
+
+      // 监听 resize 事件
+      window.addEventListener('resize', setRemUnit);
+      // 监听页面显示隐藏事件
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          setRemUnit();
+        }
+      });
+
+      // 提供 px 转 rem 方法
+      window.px2rem = function (px) {
+        return parseInt(px) / 100;
+      };
+
+      // 提供 rem 转 px 方法
+      window.rem2px = function (rem) {
+        return rem * 100;
+      };
+
+    })(window, document);
+  </script>
+  <style>
+    body {
+      background-color: #02152C;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
